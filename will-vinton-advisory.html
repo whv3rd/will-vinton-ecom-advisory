@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will Vinton — Private Ecommerce Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0b;
+    --paper: #f5f2ec;
+    --cream: #ede8de;
+    --accent: #c8a96e;
+    --accent-light: #e8d9b8;
+    --muted: #7a7570;
+    --rule: #d4cfc6;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Geist', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(245,242,236,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    transition: all 0.3s ease;
+  }
+
+  nav .logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav .logo span { color: var(--accent); font-style: italic; }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 3rem;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse at center, var(--accent-light) 0%, transparent 70%);
+    opacity: 0.4;
+    z-index: 0;
+  }
+
+  .hero-left {
+    z-index: 1;
+    padding-right: 4rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 44ch;
+    margin-bottom: 3rem;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.9rem 2.25rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .btn-secondary {
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  .hero-right {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.45s;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.5);
+    border: 1px solid var(--rule);
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .stat-card:hover {
+    background: rgba(255,255,255,0.8);
+    transform: translateX(4px);
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-number em { color: var(--accent); font-style: italic; }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  h2 em { font-style: italic; color: var(--accent); }
+
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 0 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { max-width: 1280px; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-body {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .about-body p + p { margin-top: 1.5rem; }
+
+  .about-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 1rem;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .meta-val {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); max-width: none; padding: 7rem 3rem; }
+  #services .inner { max-width: 1280px; margin: 0 auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .service-card:hover { background: #fff; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  .service-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .service-title em { font-style: italic; color: var(--accent); }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .service-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .service-features li {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .service-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .service-price {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── EXPERTISE ── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 4rem;
+  }
+
+  .expertise-group h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .expertise-group ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .expertise-group li {
+    font-size: 0.83rem;
+    color: var(--muted);
+    padding-left: 0.75rem;
+    position: relative;
+  }
+
+  .expertise-group li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  /* ── PROCESS ── */
+  #process { background: var(--ink); color: var(--paper); max-width: none; padding: 7rem 3rem; }
+  #process .inner { max-width: 1280px; margin: 0 auto; }
+  #process h2 { color: var(--paper); }
+  #process h2 em { color: var(--accent); }
+  #process .section-num { color: var(--accent); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-top: 4rem;
+  }
+
+  .process-step {
+    background: var(--ink);
+    padding: 2.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.25s;
+  }
+
+  .process-step:hover { background: #1a1a17; }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1.3;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: rgba(245,242,236,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── PRICING ── */
+  .pricing-note {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .pricing-note-text {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .pricing-note-text strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .market-rates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 240px;
+  }
+
+  .rate-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rate-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .rate-val {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  /* ── CTA ── */
+  #contact { max-width: 1280px; }
+
+  .cta-block {
+    text-align: center;
+    max-width: 60ch;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .cta-block h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+
+  .cta-block p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .cta-prompt {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 2rem 2.5rem;
+    text-align: left;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .cta-prompt p {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-prompt ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .cta-prompt li {
+    font-size: 0.85rem;
+    color: var(--ink);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .cta-prompt li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── HOSTING SECTION ── */
+  #hosting { background: #0d1117; color: #e6edf3; max-width: none; padding: 7rem 3rem; }
+  #hosting .inner { max-width: 1280px; margin: 0 auto; }
+
+  #hosting h2 { color: #e6edf3; }
+  #hosting h2 em { color: #58a6ff; }
+  #hosting .section-num { color: #58a6ff; }
+
+  .hosting-intro {
+    font-size: 1rem;
+    color: #8b949e;
+    max-width: 60ch;
+    line-height: 1.75;
+    margin-bottom: 4rem;
+  }
+
+  .hosting-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .hosting-step {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-bottom: none;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .hosting-step:last-child { border-bottom: 1px solid #30363d; }
+  .hosting-step:hover { background: #1c2128; }
+
+  .step-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #21262d;
+    border: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: #58a6ff;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .hosting-step-content h4 {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #e6edf3;
+    margin-bottom: 0.5rem;
+  }
+
+  .hosting-step-content p {
+    font-size: 0.83rem;
+    color: #8b949e;
+    line-height: 1.65;
+    max-width: 55ch;
+  }
+
+  .hosting-step-content code {
+    display: inline-block;
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #79c0ff;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    margin-top: 0.4rem;
+  }
+
+  .cost-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: #3fb950;
+    background: rgba(63,185,80,0.1);
+    border: 1px solid rgba(63,185,80,0.3);
+    padding: 0.3rem 0.75rem;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 0.15rem;
+  }
+
+  .total-cost {
+    margin-top: 3rem;
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .total-cost-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: #8b949e;
+    text-transform: uppercase;
+  }
+
+  .total-cost-amount {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #3fb950;
+  }
+
+  .total-cost-note {
+    font-size: 0.8rem;
+    color: #8b949e;
+    max-width: 40ch;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero::after { display: none; }
+    .hero-left { padding-right: 0; margin-bottom: 3rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .pricing-note { grid-template-columns: 1fr; }
+    #services, #process, #hosting { padding: 5rem 1.5rem; }
+    .hosting-step { grid-template-columns: 3rem 1fr; }
+    .cost-badge { grid-column: 2; }
+    footer { padding: 1.5rem; }
+  }
+
+  @media (max-width: 580px) {
+    nav ul { display: none; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .total-cost { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Will <span>Vinton</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Private Ecommerce Advisory</div>
+    <h1>Growth that<br>doesn't cost<br>you <em>margin.</em></h1>
+    <p class="hero-desc">Strategic advisory for growth-stage and founder-led ecommerce brands. I align financial discipline with exceptional customer experience — because growth only works when economics and experience move together.</p>
+    <div class="hero-cta">
+      <a href="mailto:wvinton.ecom@gmail.com" class="btn-primary">Start a Conversation</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-number"><em>$1.5B+</em></div>
+      <div class="stat-label">Ecommerce Revenue Contributed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Years of Ecommerce Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">150<em>+</em></div>
+      <div class="stat-label">Global Team Members Led</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Industries: Fashion, Auto, Pharma & More</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 —</span>
+    <h2>About <em>Will</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>My core strength is aligning ecommerce growth with sustainable profitability. Financial modeling mixed with customer psychology.</p>
+      <p>I am comfortable in a boardroom discussing blended MER and contribution margin. I am equally comfortable whiteboarding a broken customer journey and redesigning it from first principles in a collaborative Design Thinking workshop.</p>
+      <p>I focus on contribution margin modeling, blended ROAS analysis, paid media efficiency, lifecycle strategy, ecommerce architecture, CRO, and forecasting systems that support intelligent scale.</p>
+    </div>
+    <div class="about-meta reveal">
+      <div class="meta-row">
+        <span class="meta-label">Experience</span>
+        <span class="meta-val">18 Years</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Recent Role</span>
+        <span class="meta-val">Director of Ecommerce</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Team Scale</span>
+        <span class="meta-val">5 → 150+ Global</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Platforms</span>
+        <span class="meta-val">Shopify, Magento, SFCC & more</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Industries</span>
+        <span class="meta-val">Fashion, Luxury, Auto, Pharma, Health</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Revenue Led</span>
+        <span class="meta-val">$1.5B+ Contributed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<div id="services">
+  <section class="inner">
+    <div class="section-header reveal">
+      <span class="section-num">02 —</span>
+      <h2>How I <em>Work</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">Service 01</div>
+        <div class="service-title">Ecommerce Growth &amp; <em>Experience</em> Audit</div>
+        <p class="service-desc">A systems-level assessment of how customers discover, evaluate, purchase, and return — and whether your economics support that journey.</p>
+        <ul class="service-features">
+          <li>Contribution margin review</li>
+          <li>Blended ROAS / MER analysis</li>
+          <li>End-to-end journey mapping</li>
+          <li>Funnel friction diagnostics</li>
+          <li>Scenario modeling for scaling</li>
+          <li>Prioritized opportunity roadmap</li>
+        </ul>
+        <span class="service-price">$2,000 – $8,000</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">Service 02</div>
+        <div class="service-title">Fractional Ecommerce <em>Advisor</em></div>
+        <p class="service-desc">Ongoing strategic advisory for brands that want senior-level guidance without hiring a full-time executive. I advise leadership — not manage execution.</p>
+        <ul class="service-features">
+          <li>Scaling with contribution margin discipline</li>
+          <li>Paid media efficiency review</li>
+          <li>Retention &amp; lifecycle architecture</li>
+          <li>Financial modeling &amp; forecasting</li>
+          <li>Board / investor preparation</li>
+          <li>2–4 strategy calls per month</li>
+        </ul>
+        <span class="service-price">$2,000 – $6,000 / mo</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">Service 03</div>
+        <div class="service-title">Agency Strategy <em>Partner</em></div>
+        <p class="service-desc">For agencies serving ecommerce brands that want deeper strategic grounding behind execution — ensuring the agency supports real business performance.</p>
+        <ul class="service-features">
+          <li>Tie creative strategy to contribution margin</li>
+          <li>Align client KPIs with business economics</li>
+          <li>Improve client retention frameworks</li>
+          <li>Workshop customer journeys</li>
+          <li>Pressure-test promotional strategy</li>
+        </ul>
+        <span class="service-price">$3,500 – $10,000+</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-header reveal">
+    <span class="section-num">03 —</span>
+    <h2>Areas of <em>Expertise</em></h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-group reveal">
+      <h3>Financial &amp; Profit Modeling</h3>
+      <ul>
+        <li>Contribution margin modeling</li>
+        <li>CAC/LTV relationship design</li>
+        <li>Payback period calculation</li>
+        <li>Forecast modeling</li>
+        <li>Scenario sensitivity analysis</li>
+        <li>Blended MER discipline</li>
+      </ul>
+    </div>
+    <div class="expertise-group reveal">
+      <h3>Paid Media Efficiency</h3>
+      <ul>
+        <li>Incrementality thinking</li>
+        <li>Scaling thresholds</li>
+        <li>Budget reallocation frameworks</li>
+        <li>Creative testing economics</li>
+      </ul>
+    </div>
+    <div class="expertise-group reveal">
+      <h3>Retention &amp; Lifecycle</h3>
+      <ul>
+        <li>LTV expansion strategy</li>
+        <li>Offer sequencing</li>
+        <li>Post-purchase monetization</li>
+        <li>Email/SMS profitability alignment</li>
+      </ul>
+    </div>
+    <div class="expertise-group reveal">
+      <h3>Offer Architecture</h3>
+      <ul>
+        <li>AOV optimization strategy</li>
+        <li>Bundling logic</li>
+        <li>Promotional efficiency modeling</li>
+        <li>Discount structure impact on margin</li>
+      </ul>
+    </div>
+    <div class="expertise-group reveal">
+      <h3>Conversion &amp; Revenue</h3>
+      <ul>
+        <li>CRO prioritization frameworks</li>
+        <li>Revenue per visitor diagnostics</li>
+        <li>Funnel leakage analysis</li>
+        <li>Monetization per session improvement</li>
+      </ul>
+    </div>
+    <div class="expertise-group reveal">
+      <h3>Executive Alignment</h3>
+      <ul>
+        <li>KPI clarity</li>
+        <li>Performance dashboard simplification</li>
+        <li>Decision-making frameworks</li>
+        <li>Growth risk assessment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div id="process">
+  <section class="inner">
+    <div class="section-header reveal">
+      <span class="section-num">04 —</span>
+      <h2>The <em>Engagement</em> Process</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">STEP 01</div>
+        <div class="step-title">Initial Conversation</div>
+        <p class="step-desc">We assess fit, stage, and current financial visibility together.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">STEP 02</div>
+        <div class="step-title">Data Review</div>
+        <p class="step-desc">Access to financials, ad platforms, analytics, and retention data.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">STEP 03</div>
+        <div class="step-title">Diagnosis</div>
+        <p class="step-desc">I identify constraint points and economic inefficiencies in your model.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">STEP 04</div>
+        <div class="step-title">Executive Review</div>
+        <p class="step-desc">We align on priorities and define clear next steps forward.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">STEP 05</div>
+        <div class="step-title">Ongoing Advisory</div>
+        <p class="step-desc">Strategic oversight with accountability if the engagement continues.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRICING CONTEXT -->
+<section id="pricing">
+  <div class="section-header reveal">
+    <span class="section-num">05 —</span>
+    <h2>Pricing <em>Context</em></h2>
+  </div>
+  <div class="pricing-note reveal">
+    <p class="pricing-note-text">Director-level ecommerce operators in the U.S. typically command <strong>$180K–$240K+ base salary</strong> plus bonus. Fractional equivalents run <strong>$5K–$15K/month</strong>. My pricing reflects executive-level experience, revenue exposure managed, and financial modeling depth — at a fraction of the full-time cost.</p>
+    <div class="market-rates">
+      <div class="rate-row">
+        <span class="rate-label">Full-Time Base</span>
+        <span class="rate-val">$180K – $240K+</span>
+      </div>
+      <div class="rate-row">
+        <span class="rate-label">Fractional Market</span>
+        <span class="rate-val">$5K – $15K / mo</span>
+      </div>
+      <div class="rate-row">
+        <span class="rate-label">Project Audits</span>
+        <span class="rate-val">$8K – $20K</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA / CONTACT -->
+<section id="contact">
+  <div class="cta-block reveal">
+    <div class="eyebrow">Limited Availability</div>
+    <h2>Let's see if it's a <em>fit.</em></h2>
+    <p>Reach out directly with a brief note. Include your current revenue range, primary growth channel, and the biggest constraint you're facing. If it's a fit, we'll schedule a conversation.</p>
+    <div class="cta-prompt">
+      <p>INCLUDE IN YOUR MESSAGE</p>
+      <ul>
+        <li>Current revenue range</li>
+        <li>Primary growth channel</li>
+        <li>Biggest constraint you're facing</li>
+      </ul>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:wvinton.ecom@gmail.com">wvinton.ecom@gmail.com</a>
+      <a href="https://www.linkedin.com/in/will-vinton/" target="_blank">LinkedIn → Will Vinton</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOSTING GUIDE -->
+<div id="hosting">
+  <section class="inner">
+    <div class="section-header reveal">
+      <span class="section-num">⚙ —</span>
+      <h2>How to Get This <em>Live</em></h2>
+    </div>
+    <p class="hosting-intro">Deploy this page for as little as $0–$2/month using static hosting. Here's the exact step-by-step — no coding experience needed beyond what you already have.</p>
+
+    <div class="hosting-steps">
+
+      <div class="hosting-step">
+        <div class="step-badge">1</div>
+        <div class="hosting-step-content">
+          <h4>Save the HTML file</h4>
+          <p>Download this page as <code>index.html</code> from Claude's output. This single file contains everything — HTML, CSS, and JavaScript — no dependencies needed.</p>
+        </div>
+        <div class="cost-badge">FREE</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">2</div>
+        <div class="hosting-step-content">
+          <h4>Create a free GitHub account</h4>
+          <p>Go to <code>github.com</code> and sign up. It's free. Then create a new repository — name it anything like <code>will-vinton-advisory</code>. Make it public.</p>
+        </div>
+        <div class="cost-badge">FREE</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">3</div>
+        <div class="hosting-step-content">
+          <h4>Upload your index.html to the repo</h4>
+          <p>In your new GitHub repo, click "Add file" → "Upload files" and drag your <code>index.html</code> in. Commit the change. No command line required.</p>
+        </div>
+        <div class="cost-badge">FREE</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">4</div>
+        <div class="hosting-step-content">
+          <h4>Enable GitHub Pages</h4>
+          <p>In the repo, go to Settings → Pages. Under "Source," select "Deploy from a branch," choose <code>main</code> branch and <code>/ (root)</code>. Click Save. GitHub will give you a live URL like <code>yourusername.github.io/will-vinton-advisory</code> in about 60 seconds.</p>
+        </div>
+        <div class="cost-badge">FREE</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">5</div>
+        <div class="hosting-step-content">
+          <h4>Buy a custom domain (optional but recommended)</h4>
+          <p>Go to <code>namecheap.com</code> or <code>porkbun.com</code> — search for something like <code>willvinton.co</code> or <code>wvinton.com</code>. Porkbun often has .com domains for $9–$11/year. This makes you look far more professional than a GitHub subdomain.</p>
+        </div>
+        <div class="cost-badge">~$10 / YEAR</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">6</div>
+        <div class="hosting-step-content">
+          <h4>Connect your domain to GitHub Pages</h4>
+          <p>In your domain registrar (Namecheap/Porkbun), go to DNS settings and add these records:<br>
+          <code>A record → 185.199.108.153</code><br>
+          <code>A record → 185.199.109.153</code><br>
+          Then in GitHub Pages settings, enter your custom domain and check "Enforce HTTPS." Done — live in ~10 min.</p>
+        </div>
+        <div class="cost-badge">FREE (domain already paid)</div>
+      </div>
+
+      <div class="hosting-step">
+        <div class="step-badge">7</div>
+        <div class="hosting-step-content">
+          <h4>To update the site in the future</h4>
+          <p>Go back to GitHub, click your <code>index.html</code> file, click the pencil ✏ icon to edit, make changes, and hit "Commit changes." The live site updates automatically within a minute. No tools, no FTP, no terminal.</p>
+        </div>
+        <div class="cost-badge">FREE</div>
+      </div>
+
+    </div>
+
+    <div class="total-cost">
+      <div>
+        <div class="total-cost-label">Total Annual Cost</div>
+        <div class="total-cost-amount">~$10 / year</div>
+      </div>
+      <p class="total-cost-note">GitHub Pages hosting is completely free with unlimited bandwidth. The only cost is a custom domain (~$10/yr). HTTPS/SSL is included free automatically via GitHub + Let's Encrypt.</p>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <a href="https://github.com" target="_blank" style="color:#58a6ff;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;">github.com →</a>
+        <a href="https://porkbun.com" target="_blank" style="color:#58a6ff;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;">porkbun.com (cheapest domains) →</a>
+        <a href="https://namecheap.com" target="_blank" style="color:#58a6ff;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;">namecheap.com (alternative) →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Will Vinton — Private Ecommerce Advisory</p>
+  <p>Limited availability. Growth-stage &amp; founder-led brands $100K–$100M.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20 ? '0 1px 20px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+</body>
+</html>
